@@ -14,9 +14,7 @@ const client = new MongoClient(uri, {
   },
 });
 
-/**
- * Connects to MongoDB Atlas and verifies the connection before returning the database handle.
- */
+// Connects to MongoDB Atlas and verifies the connection before returning the database handle.
 async function connectToDatabase(dbName = "jnaMalls") {
   await client.connect();
   const db = client.db(dbName);

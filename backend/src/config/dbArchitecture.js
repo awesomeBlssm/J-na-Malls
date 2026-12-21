@@ -241,9 +241,7 @@ const COLLECTIONS = [
   },
 ];
 
-/**
- * Ensures a collection exists with its JSON schema validator and required indexes.
- */
+// Ensures a collection exists with its JSON schema validator and required indexes.
 async function ensureCollection(db, existingNames, spec) {
   if (existingNames.has(spec.name)) {
     if (spec.validator) {
@@ -265,9 +263,7 @@ async function ensureCollection(db, existingNames, spec) {
   }
 }
 
-/**
- * Creates or updates all J-na Malls collections, validators, and indexes in MongoDB Atlas.
- */
+// Creates or updates all J-na Malls collections, validators, and indexes in MongoDB Atlas.
 async function setupDatabase() {
   const db = await connectToDatabase();
   const existingCollections = await db.listCollections({}, { nameOnly: true }).toArray();

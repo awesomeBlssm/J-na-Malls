@@ -16,18 +16,14 @@ const DEFAULT_COUNTS = {
   orders: 8,
 };
 
-/**
- * Hashes a plain-text password using Node's built-in scrypt with a random 16-byte salt.
- */
+// Hashes a plain-text password using Node's built-in scrypt with a random 16-byte salt.
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString("hex");
   const derivedKey = crypto.scryptSync(password, salt, 64).toString("hex");
   return `scrypt$${salt}$${derivedKey}`;
 }
 
-/**
- * Verifies a plain-text password against a stored `scrypt$<salt>$<hash>` string.
- */
+// Verifies a plain-text password against a stored `scrypt$<salt>$<hash>` string.
 function verifyPassword(password, storedHash) {
   const [algorithm, salt, keyHex] = String(storedHash).split("$");
   if (algorithm !== "scrypt" || !salt || !keyHex) {
@@ -84,9 +80,7 @@ function makeUser({ role, index, assignedBranchId = null, withAddresses = false 
   };
 }
 
-/**
- * Generates N linked fake documents per collection matching dbArchitecture.js validators.
- */
+// Generates N linked fake documents per collection matching dbArchitecture.js validators.
 function buildSeedData(counts = DEFAULT_COUNTS) {
   let userSeq = 1;
 
@@ -265,9 +259,7 @@ function buildSeedData(counts = DEFAULT_COUNTS) {
   };
 }
 
-/**
- * Ensures seeding cannot run again if any target collection already contains data.
- */
+// Ensures seeding cannot run again if any target collection already contains data.
 async function assertDatabaseNotSeeded(db) {
   const nonEmptyCollections = [];
 
@@ -285,9 +277,7 @@ async function assertDatabaseNotSeeded(db) {
   }
 }
 
-/**
- * Ensures schema/indexes exist, checks that the database is empty, and seeds all collections.
- */
+// Ensures schema/indexes exist, checks that the database is empty, and seeds all collections.
 async function seedDatabase(counts = DEFAULT_COUNTS) {
   await setupDatabase();
   const db = await connectToDatabase();
