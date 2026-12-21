@@ -1,8 +1,8 @@
 const crypto = require("crypto");
 const { ObjectId } = require("mongodb");
 const { faker } = require("@faker-js/faker");
-const { connectToDatabase, client } = require("./dbConnect");
-const { setupDatabase, COLLECTIONS } = require("./dbArchitecture");
+const { connectToDatabase, client } = require("./config/dbConnect");
+const { setupDatabase, COLLECTIONS } = require("./config/dbArchitecture");
 
 const DEFAULT_USER_PASSWORD = "123Jna";
 
