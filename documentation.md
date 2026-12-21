@@ -36,3 +36,7 @@ backend/
 │   │
 │   ├── dbSeed.js
 │   └── app.js
+
+Backend commands: 
+node backend/src/config/dbArchitecture.js (make the architecture in the mongodb online)
+node backend/dbSeed.js     (Database seeding)
