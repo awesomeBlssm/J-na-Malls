@@ -103,6 +103,11 @@ class OrderModel extends BaseModel {
     assertEnum(status, ORDER_STATUSES, "status");
     return this.updateById(id, { status });
   }
+
+  async updateManyStatusByIds(ids, status) {
+    assertEnum(status, ORDER_STATUSES, "status");
+    return this.updateManyByIds(ids, { status });
+  }
 }
 
 module.exports = Object.assign(new OrderModel(), {

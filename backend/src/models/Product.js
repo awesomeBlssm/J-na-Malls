@@ -76,6 +76,10 @@ class ProductModel extends BaseModel {
     return super.updateById(id, { ...updateFields, updated_at: new Date() });
   }
 
+  async updateManyByIds(ids, updateFields) {
+    return super.updateManyByIds(ids, { ...updateFields, updated_at: new Date() });
+  }
+
   async adjustBranchStock(productId, branchId, delta) {
     const qtyDelta = Number(delta);
     if (!Number.isInteger(qtyDelta)) {
