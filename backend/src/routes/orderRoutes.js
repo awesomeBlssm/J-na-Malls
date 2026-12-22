@@ -7,23 +7,31 @@ const router = express.Router();
 // Require authentication for all order routes
 router.use(authenticate);
 
-// Specific lookup routes declared before /:id
-router.get("/", authorize("super_admin"), orderController.getAllOrders);
+// Specific and bulk routes declared before /:id
+router.get("/", authorize("admin", "super_admin"), orderController.getAllOrders);
+router.post("/select-many", authorize("admin", "super_admin"), orderController.selectManyOrders);
+router.patch(
+  "/update-many-status",
+  authorize("seller", "cashier", "admin", "super_admin"),
+  orderController.updateManyOrderStatus
+);
+router.delete("/delete-many", authorize("admin", "super_admin"), orderController.deleteManyOrders);
+
 router.get("/number/:orderNumber", orderController.getOrderByNumber);
 router.get("/buyer/:buyerId", orderController.getOrdersByBuyer);
 router.get(
   "/branch/:branchId",
-  authorize("cashier", "seller", "super_admin"),
+  authorize("cashier", "seller", "admin", "super_admin"),
   orderController.getOrdersByPosBranch
 );
 router.get("/:id", orderController.getOrderById);
 
-router.post("/", authorize("buyer", "cashier", "super_admin"), orderController.createOrder);
+router.post("/", authorize("buyer", "cashier", "admin", "super_admin"), orderController.createOrder);
 router.patch(
   "/:id/status",
-  authorize("seller", "cashier", "super_admin"),
+  authorize("seller", "cashier", "admin", "super_admin"),
   orderController.updateOrderStatus
 );
-router.delete("/:id", authorize("super_admin"), orderController.deleteOrder);
+router.delete("/:id", authorize("admin", "super_admin"), orderController.deleteOrder);
 
 module.exports = router;
