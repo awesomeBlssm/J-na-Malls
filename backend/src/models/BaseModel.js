@@ -45,9 +45,23 @@ class BaseModel {
     return col.findOne({ _id: toObjectId(id, "_id") });
   }
 
+  async findManyByIds(ids, options = {}) {
+    if (!Array.isArray(ids) || ids.length === 0) {
+      throw new TypeError("ids must be a non-empty array");
+    }
+    const objectIds = ids.map((id) => toObjectId(id, "ids[]"));
+    const col = await this.collection();
+    return col.find({ _id: { $in: objectIds } }, options).toArray();
+  }
+
   async findAll(filter = {}, options = {}) {
     const col = await this.collection();
     return col.find(filter, options).toArray();
+  }
+
+  async count(filter = {}) {
+    const col = await this.collection();
+    return col.countDocuments(filter);
   }
 
   async updateById(id, updateFields) {
@@ -59,9 +73,37 @@ class BaseModel {
     );
   }
 
+  async updateManyByIds(ids, updateFields) {
+    if (!Array.isArray(ids) || ids.length === 0) {
+      throw new TypeError("ids must be a non-empty array");
+    }
+    const objectIds = ids.map((id) => toObjectId(id, "ids[]"));
+    const col = await this.collection();
+    return col.updateMany({ _id: { $in: objectIds } }, { $set: updateFields });
+  }
+
+  async updateMany(filter, updateFields) {
+    const col = await this.collection();
+    return col.updateMany(filter, { $set: updateFields });
+  }
+
   async deleteById(id) {
     const col = await this.collection();
     return col.deleteOne({ _id: toObjectId(id, "_id") });
+  }
+
+  async deleteManyByIds(ids) {
+    if (!Array.isArray(ids) || ids.length === 0) {
+      throw new TypeError("ids must be a non-empty array");
+    }
+    const objectIds = ids.map((id) => toObjectId(id, "ids[]"));
+    const col = await this.collection();
+    return col.deleteMany({ _id: { $in: objectIds } });
+  }
+
+  async deleteMany(filter = {}) {
+    const col = await this.collection();
+    return col.deleteMany(filter);
   }
 }
 
