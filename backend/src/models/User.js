@@ -1,7 +1,7 @@
 const { ObjectId } = require("mongodb");
 const { BaseModel, toObjectId, toNullableObjectId, assertEnum } = require("./BaseModel");
 
-const USER_ROLES = ["buyer", "seller", "super_admin", "cashier"];
+const USER_ROLES = ["buyer", "seller", "admin", "super_admin", "cashier"];
 
 // Normalizes an embedded buyer shipping address to match the users $jsonSchema.
 function buildAddressDoc(input) {

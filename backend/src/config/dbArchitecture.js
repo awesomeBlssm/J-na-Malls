@@ -13,7 +13,7 @@ const COLLECTIONS = [
           email: { bsonType: "string" },
           phone_number: { bsonType: ["string", "null"] },
           password_hash: { bsonType: "string" },
-          role: { enum: ["buyer", "seller", "super_admin", "cashier"] },
+          role: { enum: ["buyer", "seller", "admin", "super_admin", "cashier"] },
           // Populated only for 'cashier' role; null for others
           assigned_branch_id: { bsonType: ["objectId", "null"] },
           // Embedded Shopee-style saved shipping addresses for 'buyer' role
