@@ -33,8 +33,15 @@ function parsePagination(query = {}) {
   return { limit, skip: (page - 1) * limit };
 }
 
-// Maps known validation/MongoDB errors to HTTP status codes or delegates to next(err).
+// Maps known validation/AppError/MongoDB errors to HTTP status codes or delegates to next(err).
 function handleControllerError(err, res, next) {
+  if (err && Number.isInteger(err.statusCode)) {
+    const body = { message: err.message };
+    if (err.details) {
+      body.details = err.details;
+    }
+    return res.status(err.statusCode).json(body);
+  }
   if (err && err.code === 11000) {
     return res.status(409).json({
       message: "Duplicate record violates a unique index",
